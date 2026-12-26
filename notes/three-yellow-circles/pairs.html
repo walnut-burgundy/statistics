@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Three yellow circles</title>
+<style>:root{color-scheme:dark;--bg:#19151a;--fg:#f0e8dd;--hi:#ffbea3;--ochre:#f4c054;--quiet:#c4b1ae;--rule:#60484f;--plate:#281d23;--sans:system-ui,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:var(--bg);font:clamp(18px,1.3vw,20px)/1.56 Georgia,serif;overflow-wrap:anywhere}
+main{max-width:38em;margin:0 auto;padding:1.8em clamp(16px,4vw,40px) 3.6em}
+header{border-top:3px solid var(--hi);padding:1em 0 0}
+small,.row,.ctrl,.note,summary,table,nav,button,.game{font-family:var(--sans)}
+small,.row,#status,nav{display:flex;gap:8px;justify-content:space-between;align-items:center}
+small{font-size:.62em;text-transform:uppercase;letter-spacing:.13em;color:var(--ochre);font-weight:600}
+h1,h2,h3{line-height:1.13;font-weight:400;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(2.16em,6vw,3em);margin:.54em 0 .42em}
+h2{font-size:1.7em;margin:1.4em 0 .65em;color:var(--hi)}
+h3{font-size:1.26em;color:var(--ochre);margin:1em 0 .6em}
+blockquote{border-left:2px solid var(--hi);color:var(--hi);padding-left:1em;margin:1em 0}
+a{color:var(--hi);text-underline-offset:.18em}
+nav{flex-wrap:wrap;font-size:.85em;justify-content:flex-start;gap:.75em;padding:.7em 0}
+nav a{padding:.25em 0}
+p,ul,ol{margin:0 0 .9em}
+li{margin-bottom:.4em}
+th,td{padding:.6em .5em;border-bottom:1px solid var(--rule);font-size:.86em;text-align:left}
+th{color:var(--ochre);font-weight:500}
+table{width:100%;border-collapse:collapse;margin:1.2em 0}
+.game{padding:1.1em 0;border-block:1px solid var(--rule);font-size:.88em;margin:1.2em 0 2em}
+.row{font-size:.88em;color:var(--quiet)}
+button{cursor:pointer;font-size:.9em;min-height:44px;background:var(--plate);border:1px solid var(--rule);padding:.45em .65em;border-radius:4px;color:var(--fg)}
+button:disabled{opacity:.5;cursor:auto}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ochre);color:var(--ochre)}
+label,summary{cursor:pointer}
+.pictures{display:flex;gap:.7em;margin:1.05em 0 .6em}
+.pictures button{padding:0;flex:1;overflow:hidden;font-size:1em;border:0}
+.pictures span{display:block;padding:.5em}
+svg{display:block;background:#f5e9d5;width:100%}
+.ctrl{display:flex;gap:.4em;flex-wrap:wrap;margin:.65em 0}
+#inspect{background:var(--ochre);color:var(--bg);border-color:var(--ochre);font-weight:700}
+#progress{margin:.5em 0 1em}
+#progress button{flex:1;font-size:1em;padding:0}
+#result{border-left:2px solid var(--ochre);margin:1em 0 1.4em;padding:0 1em}
+#result svg{max-width:148px}
+#result h3{font-weight:600}
+.note,#log,details{font-size:.88em;color:var(--quiet)}
+#status{margin:.5em 0}
+details{padding:.5em 0}
+summary{padding:.35em 0;color:var(--hi)}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#fdfbf7;--fg:#211c1f;--hi:#83334a;--ochre:#7b3c13;--quiet:#664d50;--rule:#d1bdb4;--plate:#f1e7e4}}
+@media print{.game,nav,details{display:none}body{color:#111;background:white;font-size:11pt}h2,h3,a,small,th,blockquote{color:#7b2d43}main{padding:0;max-width:100%}table{break-inside:avoid}}</style></head>
+<body><main><header><small><span>Walnut &amp; Burgundy</span><span>Composition</span></small><h1>Three yellow circles</h1></header>
+<p>In <a href="https://isomorphismes.tumblr.com/post/4870732212/artistic-composition-as-graph-theory">an April 2011 post</a> the writer looks at Holger Lippmann’s circles and thinks a few exchanges could ruin the painting. Then he imagines putting yellow in the corner of another painting. Other parts of it would look different. By the end of the post he’s already throwing the low-order terms out of the regression.</p>
+<p>Keep the first two observations separate. I might like the painting just as much after the patch in the corner has made the sky look green. I might like it better on Tuesday. It would be a shame to pay for an experiment on liking if what interested me was the sky.</p>
+<p>Take the question about exchanging circles. <strong>Could I give you evidence against every explanation by pairs without ever telling you how much I like anything?</strong></p>
+<p>Tap whichever arrangement you prefer, or leave the choice open. You can return to an earlier pair. The explanation follows the six comparisons. These are original diagrams for the exercise.</p>
+<section class="game" id="experiment">
+<div class="row"><span id="count">Comparison 1 of 6</span><span id="total"></span></div>
+<div class="pictures"><button id="left" type="button">Left</button><button id="right" type="button">Right</button></div>
+<div class="row"><label><input type="checkbox" id="labels"> Number the places</label><button id="swap">Exchange sides</button></div>
+<div id="progress" class="row"></div>
+<div class="ctrl"><button id="back">Back</button><button id="unrecord">Leave open</button><button id="step">Next pair</button><button id="undo">Undo</button></div>
+<div class="ctrl"><button id="inspect">Check the record</button><button id="clear">Start over</button></div>
+<div id="status" class="note" role="status"></div>
+<div id="result" aria-live="polite" hidden></div>
+<details><summary>Try an invented record</summary><div class="ctrl"><button id="prediction">A prediction</button><button id="example">A contradiction</button></div><p class="note">Either example replaces your choices.</p></details>
+<details><summary>Choice history</summary><p id="log"></p><p class="note">12 → 5 means that with yellow fixed at places 1 and 2, you chose the picture with a third yellow at 5. Revisions remain visible here. Only the most recent choice for each comparison enters the test. The record stays on this page and disappears when it reloads.</p></details>
+</section>
+<noscript>Enable JavaScript to try the six choices. The worked example below is readable without it.</noscript>
+
+<h2 id="moving-one-yellow-disc">Moving one yellow disc</h2>
+<p>There are six places on the paper. Put yellow discs at two of the first four places. Put a third yellow disc at place 5. The other discs are blue. Compare this with the picture in which you exchange the discs at 5 and 6. The exchange is the same every time. Only the company varies.</p>
+<p>Here are four <strong>invented decisions</strong>. Read 12 as “yellow at 1 and 2.”</p>
+<table>
+<thead>
+<tr class="header">
+<th>Yellow stays at</th>
+<th>Keep the third yellow at</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>12</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>14</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>23</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>Suppose a picture earns something for each place and for each pair of places. Each pair may have its very own table for blue with blue, blue with yellow, yellow with blue, and yellow with yellow. Allow distant places to matter as much as neighbors. Allow all fifteen tables to be different. Assume the tables stay fixed across comparisons and the higher total is always strictly preferred.</p>
+<p>Do the exchange. The pair 1 and 2, however powerfully it contributes to either picture, contributes exactly the same to both. The only surviving terms involve 5 or 6. Those two places together change in the same way every time. Each of places 1 through 4 contributes a difference according to its own color.</p>
+<p>Start by counting the contribution it would make in blue. Then count the extra difference if it is yellow. Call the four extras <em>a, b, c, d</em>. Put everything constant into <em>k</em>. Thus the advantage of 6 with 12 for company would have to be <em>k + a + b</em>.</p>
+<p>Add the advantages in the first two rows. The result must be positive. Add them in the last two rows. It must be negative. In both sums the arithmetic gives</p>
+<blockquote>
+<p>2k + a + b + c + d.</p>
+</blockquote>
+<p><strong>No assignment of numbers to the pictures that respects these four preferences can work by summing contributions of places and pairs.</strong> The judge never supplied a number. Giving the analyst freedom to choose the units, spacing, or any strictly increasing transformation of the proposed totals won’t help.</p>
+<p>Are the choices themselves consistent? Absolutely. All eight pictures are different. Put the four winning pictures above all four losing ones. There isn’t even a chain of two comparisons. The contradiction belongs to the proposed explanation.</p>
+<h2 id="was-it-just-luck-to-find-those-four-rows">Was it just luck to find those four rows?</h2>
+<p>Sort the six contexts into three ways of using each place once.</p>
+<table>
+<thead>
+<tr class="header">
+<th>First pair</th>
+<th>Other pair</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>12</td>
+<td>34</td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td>24</td>
+</tr>
+<tr class="odd">
+<td>14</td>
+<td>23</td>
+</tr>
+</tbody>
+</table>
+<p>Look for a row where both answers are 6 and another where both are 5. That is the entire test. With an incomplete record, a missing answer means no restriction. An observed judgment of equality would require a different treatment.</p>
+<p>Here’s why the converse works. If a row has only one answer, fill the blank with its opposite. If both are missing, give the two opposite answers. This introduces no new unanimous row. Unless the contradiction was already there, all unanimous rows now favor the same side.</p>
+<p>Write down an advantage for each of the six contexts. Make the sum across <strong>every</strong> row the same.</p>
+<ul>
+<li>If the unanimous rows favor 6, give them +1 and +1. Give the split rows +3 and −1, in the right order.</li>
+<li>If the unanimous rows favor 5, reverse the signs, keeping the positive sign with whichever context chose 6.</li>
+<li>If every row splits, use +1 and −1.</li>
+</ul>
+<p>Call the results <em>g₁₂</em>, <em>g₁₃</em> and so on. They are sums of individual weights. Take <em>a = (g₁₂ + g₁₃ − g₂₃)/2</em>, then <em>b = g₁₂ − a</em>, <em>c = g₁₃ − a</em>, <em>d = g₁₄ − a</em>. The common row sums give the other two equations immediately. To build an actual model, award the corresponding weight whenever one of 1 through 4 and place 6 are both yellow. All other contributions may be zero.</p>
+<p>So a record which passes can be produced by pairs. It might also arise in a thousand other ways. Nothing here tests a move from 2 to 3.</p>
+<p>As a check, there are 64 complete strict records. To fail, the three rows must include both kinds of unanimity. There are six ways for all three rows to be unanimous but disagree. There are twelve ways when one row splits. That leaves <strong>46 compatible records and 18 incompatible ones</strong>. A record of three choices can therefore already make a prediction. After 12 and 34 choose 6 and 14 chooses 5, the pair model is committed to 6 for 23 if the next choice is strict. One can write that prediction down before showing the next picture.</p>
+<h2 id="the-name-came-afterward">The name came afterward</h2>
+<p>Join two numbers by an edge if their company makes 6 win. The forbidden pattern is an alternating four-cycle. The graphs that survive are <strong>threshold graphs</strong>. The equivalence and the count appear together in <a href="https://www.internetmathematicsjournal.com/article/1471.pdf#page=2">Diaconis, Holmes and Janson, <em>Threshold Graph Limits and Random Threshold Graphs</em>, §1.1, especially (1.1), (1.5) and Example 1.1</a>.</p>
+<p>With any number of possible companions, still choosing two, the same test works for a complete set of strict answers. Here is a short proof. If two vertices have incomparable lists of neighbors after excluding each other, choose one witness each way. Those four vertices give the forbidden pattern. Otherwise take a vertex of largest degree. Call it A. If A misses B, could B have a neighbor C? Compare C’s list with A’s, ignoring A and C themselves. Only C has B. So C’s list would have to include all of A’s and have at least one extra name. This contradicts the choice of A. Hence B is isolated. Delete an isolated vertex or a vertex joined to all the others. Repeat. In reverse order, assign each restored vertex a weight larger in magnitude than any already assigned, positive for joining everybody and negative for joining nobody. Each edge is now exactly a pair with positive sum. The converse follows by adding the four weights as above.</p>
+<p>The result about incomplete answers above is for four companions. Do not extrapolate the filling trick.</p>
+<h2 id="a-different-experiment-with-all-twenty-pictures">A different experiment with all twenty pictures</h2>
+<p>If there really is a repeatable numerical response in common units to each picture, one can ask a stronger question. Three of six places are yellow. That gives twenty pictures. Do contributions up to pairs describe the <strong>whole table</strong>?</p>
+<p>For <em>i, j</em> among the first five places, let <em>Dᵢⱼ</em> be the response to yellow at <em>6, i, j</em> minus the response to the picture with every color reversed. There are ten such differences. Here are five checks.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Sum</th>
+<th>Must equal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D₂₄ + D₁₃</td>
+<td>D₁₄ + D₂₃</td>
+</tr>
+<tr class="even">
+<td>D₂₅ + D₁₃</td>
+<td>D₁₅ + D₂₃</td>
+</tr>
+<tr class="odd">
+<td>D₃₄ + D₁₂</td>
+<td>D₁₄ + D₂₃</td>
+</tr>
+<tr class="even">
+<td>D₃₅ + D₁₂</td>
+<td>D₁₅ + D₂₃</td>
+</tr>
+<tr class="odd">
+<td>D₄₅ + D₁₂</td>
+<td>D₁₄ + D₂₅</td>
+</tr>
+</tbody>
+</table>
+<p>They are necessary and sufficient.</p>
+<p>Write 1 for yellow and 0 for blue. A table for two places is a constant plus a multiple of either indicator and of their product. On reversing colors, the product at <em>i, j</em> changes by a linear expression, since</p>
+<blockquote>
+<p>xᵢ xⱼ − (1 − xᵢ)(1 − xⱼ) = xᵢ + xⱼ − 1.</p>
+</blockquote>
+<p>Thus the ten differences have the form <em>pᵢ + pⱼ</em>. The constant can be split equally between the two terms. This proves necessity.</p>
+<p>For sufficiency, solve for the first three weights from 12, 13, 23 just as before. Get the other two from 14 and 15. The five checks verify the remaining entries, using the already checked 25 in the last line. Put weight <em>pᵢ/2</em> on each of the first five yellow places and put the sum of those five weights on yellow at 6. This linear response has precisely the required differences.</p>
+<p>Subtract it. What remains has the same value on a picture and its color reverse. Pick any triple of places. Count the same-color pairs within it. If all three agree there are three. Otherwise there is exactly one. Subtract one and divide by two. We now have a function built from pairs which singles out exactly that triple and its reverse, since there are only three discs of each color. Add ten such functions with the desired remaining values as coefficients. That finishes the construction.</p>
+<p>Every term on three specified yellow places can single out an individual picture. So if the five checks fail, order three is both necessary and sufficient <strong>on this set of pictures</strong>, even if some account of the eye would involve all six places. The number of yellow discs is fixed. We cannot use a move that breaks this rule to argue that the eye must notice a particular power or product. For the wider question of representations on a fixed-weight slice, see <a href="https://yuvalfilmus.cs.technion.ac.il/Papers/2slice.pdf">Filmus and Mossel</a>. The elementary test above needs no choice of a canonical extension off the slice.</p>
+<h2 id="back-to-the-painting">Back to the painting</h2>
+<p>One spot could affect the contribution of every other spot through pair terms alone. For example, reward matching colors at every pair, using different weights for different pairs. Changing one spot reverses each of its five matches or mismatches. That answers the inference in the 2011 post.</p>
+<p>One further difficulty came from taking the post seriously. In preparing the fourth picture I may have taught the observer to look for something. The comparison I should repeat might be <strong>the first</strong>. If the answer changes I would like both answers kept, together with what the person saw in between. An effect of succession is quite compatible with perfectly ordinary pair terms used by a person whose way of looking changed.</p>
+<p>The <a href="https://github.com/walnut-burgundy/statistics/blob/95d40bd0a4ebf7eaa847c06d986214571e43be37/README.md#L244-L316">2016 draft</a> suggests asking a friend to find out what a result means. Here the friend has an excellent opening question. “When you said something changed in the picture, did you mean that you liked it less?”</p>
+<p><em>The judgments and diagrams are invented. The historical post supplies the question. The two finite arguments concern exact records. They provide no observations about Lippmann, his audience or the reliability of anyone’s choices.</em></p>
+
+</main><script>
+// The entries are site numbers or zero for an unrecorded comparison.
+const companions = ["12","34","13","24","14","23"];
+const partitions = [[0,1],[2,3],[4,5]];
+function analyze(record) {
+  const both = side => partitions.find(row=>row.every(i=>record[i]===side));
+  const yes=both(6), no=both(5);
+  if(yes && no) return {conflict:[yes,no]};
+  const completed=record.slice();
+  const common=yes?2:(no?-2:0);
+  const advantage=[];
+  for(const [i,j] of partitions) {
+    if(!completed[i]) completed[i]=completed[j]===6?5:6;
+    if(!completed[j]) completed[j]=11-completed[i];
+    if(completed[i]===completed[j]) advantage[i]=advantage[j]=common/2;
+    else {
+      advantage[i]=completed[i]===6?Math.max(1,common+1):Math.min(-1,common-1);
+      advantage[j]=common-advantage[i];
+    }
+  }
+  const [g12,,g13,,g14,g23]=advantage;
+  const first=(g12+g13-g23)/2;
+  return {completed,advantage,weights:[first,g12-first,g13-first,g14-first]};
+}
+function predictions(record){
+  if(analyze(record).conflict) return [];
+  const forced=[];
+  for(let i=0;i<record.length;i++){
+    if(record[i]) continue;
+    for(const alternative of [5,6]){
+      const next=record.slice();
+      next[i]=alternative;
+      if(analyze(next).conflict) forced.push([i,11-alternative]);
+    }
+  }
+  return forced;
+}
+const element=id=>document.getElementById(id);
+const order=[0,4,1,5,3,2];
+let cursor=0;
+let record=Array(6).fill(0);
+let flipped=false;
+let visited=new Set();
+let previous=null;
+let historyNotes=[];
+const spotPositions=[[42,41],[131,28],[62,164],[156,138],[37,108],[110,86]];
+function picture(context,site,labels=false) {
+ const selected=String(context)+String(site);
+ const dots=spotPositions.map(([x,y],i)=>{
+    const color=selected.includes(String(i+1))?'#f3b927':'#26477e';
+    const ink=color==='#f3b927'?'#463114':'#fff6ec';
+    return '<circle cx="'+x+'" cy="'+y+'" r="22" fill="'+color+'"/>'+(labels?'<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="15" fill="'+ink+'">'+(i+1)+'</text>':'');
+ }).join('');
+ return '<svg viewBox="0 0 196 198" aria-hidden="true">'+dots+'</svg>';
+}
+function describe(i){return "yellow at "+companions[i].split("").join(", ");}
+function present(){
+ const current=order[cursor];
+ const pair=companions[current];
+ element('count').textContent='Comparison '+(cursor+1)+' of 6';
+ element('total').textContent=record.filter(Boolean).length+' recorded';
+ element('progress').innerHTML=order.map((i,n)=>'<button type="button" aria-pressed="'+(n===cursor)+'" aria-label="Comparison '+(n+1)+(record[i]?', chosen':', open')+'" data-cursor="'+n+'">'+(n+1)+(record[i]?' ✓':'')+'</button>').join('');
+ element('progress').querySelectorAll('button').forEach(b=>b.onclick=()=>{cursor=Number(b.dataset.cursor);present()});
+ for(const [index,name] of ['left','right'].entries()){
+  const site=flipped?6-index:5+index;
+  const button=element(name);
+  button.setAttribute('aria-label','Choose '+describe(current)+' and '+site);
+  button.setAttribute('aria-pressed',String(record[current]===site));
+  button.innerHTML=picture(pair,site,element('labels').checked)+'<span>'+(index?'Right':'Left')+(record[current]===site?' ✓':'')+'</span>';
+  button.onclick=()=>choose(site);
+ }
+ element('step').textContent=cursor===5?'First pair':'Next pair';
+ element('back').disabled=cursor===0;
+ element('undo').disabled=!previous;
+ element('unrecord').textContent=record[current]?'Clear this choice':'Leave open';
+ element('log').textContent=historyNotes.join('   ·   ')||'No choices yet.';
+ if(!element('result').hidden) report();
+}
+function choose(site){
+ const i=order[cursor];
+ previous={record:record.slice(),cursor,notes:historyNotes.slice(),visited:[...visited]};
+ historyNotes.push(companions[i]+' → '+(site||'open'));
+ visited.add(cursor);
+ record[i]=site;
+ if(visited.size<6){
+   do {cursor=(cursor+1)%6} while(visited.has(cursor));
+ } else if(cursor<5 && !site) cursor++;
+ present();
+ element('status').textContent=visited.size===6?'All six pairs visited. Revisit any pair or check the record.':'';
+}
+function report(){
+ const r=analyze(record);
+ const name=i=>companions[i];
+ const rowMarkup=partitions.map(row=>'<tr>'+row.map(i=>'<td>'+name(i)+'</td><td>'+(record[i]||'—')+'</td>').join('')+'</tr>').join('');
+ let heading,copy;
+ if(r.conflict){
+  const [pos,neg]=r.conflict;
+  heading='Four choices rule out the pair model';
+  copy='<p>With '+pos.map(name).join(' and ')+', place 6 wins twice. With '+neg.map(name).join(' and ')+', place 5 wins twice. Each side uses places 1 to 4 exactly once. The same sum would have to be positive and negative.</p>';
+ }else if(record.some(Boolean)){
+  heading='Pairs can explain these choices';
+  const predicted=predictions(record);
+  copy='<p>'+(predicted.length?'For any strict answer the model now requires '+predicted.map(([i,a])=>name(i)+' → '+a).join(', ')+'.':'No further strict choice is forced.')+'</p>';
+  copy+='<p>One possible set of weights for places 1 through 4 is <b>'+r.weights.map(v=>String(v).replace('-','−')).join(', ')+'</b>. Add the weights of the two fixed yellow places. A positive sum predicts 6, a negative sum 5. Blank entries were free when fitting these weights. Other fits may disagree there.</p>';
+ }else{
+  heading='All choices are open';
+  copy='<p>Try the comparisons or load an invented record below.</p>';
+ }
+ element('result').innerHTML='<h3>'+heading+'</h3>'+copy+'<table><thead><tr><th>Fixed</th><th>Wins</th><th>Fixed</th><th>Wins</th></tr></thead><tbody>'+rowMarkup+'</tbody></table><p class="note">Each row uses the four other places once. A dash means open, never a tie.</p>'+picture('12',6,true);
+}
+function reset(values){
+ previous=null;cursor=0;flipped=false;record=values.slice();visited=new Set();
+ historyNotes=[];
+ for(let n=0;n<order.length;n++) if(record[order[n]]) visited.add(n);
+ element('result').hidden=!record.some(Boolean);
+ element('status').textContent=record.some(Boolean)?'Invented example loaded.':'';
+ element('inspect').textContent=element('result').hidden?'Check the record':'Hide the result';
+ present();
+}
+element('swap').onclick=()=>{flipped=!flipped;present()};
+element('back').onclick=()=>{if(cursor>0)cursor--;present()};
+element('step').onclick=()=>{cursor=(cursor+1)%6;present()};
+element('labels').onchange=present;
+element('unrecord').onclick=()=>choose(0);
+element('inspect').onclick=()=>{element('result').hidden=!element('result').hidden;element('inspect').textContent=element('result').hidden?'Check the record':'Hide the result';if(!element('result').hidden)report()};
+element('undo').onclick=()=>{if(!previous)return;cursor=previous.cursor;record=previous.record;visited=new Set(previous.visited);historyNotes=previous.notes;previous=null;element('status').textContent='Last choice undone.';present()};
+element('clear').onclick=()=>reset(Array(6).fill(0));
+element('example').onclick=()=>reset([6,6,0,0,5,5]);
+element('prediction').onclick=()=>reset([6,6,0,0,5,0]);
+present();
+</script></body></html>
